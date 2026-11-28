@@ -2,10 +2,12 @@ package org.firstinspires.ftc.teamcode.biobuzz;
 
 import static org.firstinspires.ftc.teamcode.biobuzz.Intake.IntakeState.STOPPED;
 
+import com.pedropathing.api.Paths;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -14,6 +16,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
 public class BB_TeleOp extends OpMode {
+
 
     private Follower follower;
     enum SpeedMode{SLOW, MED, FAST}
@@ -24,10 +27,14 @@ public class BB_TeleOp extends OpMode {
     private Intake intake = new Intake();
 
     private Shooter shooter = new Shooter();
-    private double highShooterSpeed = 1630;//this is where to change the speed, was 2000
-    private double lowShooterSpeed = 1401;
+    private double highShooterSpeed = 1400;//this is where to change the speed, was 2000
+    private double lowShooterSpeed = 1300;
 
     private double shooterSpeed = highShooterSpeed;
+
+    private Pose targetPose = null;
+    private Path pathToTarget = null;
+
 
     Intake.IntakeState intakeState = STOPPED;
 
@@ -41,6 +48,7 @@ public class BB_TeleOp extends OpMode {
         intake.init(hardwareMap);
 
         shooter.init(hardwareMap);
+
     }
 
     public void start(){
@@ -67,6 +75,11 @@ public class BB_TeleOp extends OpMode {
             holdpose = !holdpose;
         }
 
+        if(gamepad1.dpadDownWasPressed()){
+            Pose newPose = new Pose(follower.pose().x(),follower.pose().y(),0);
+            follower.setPose(newPose);
+        }
+
         telemetry.addData("Speed Mode", speedMode);
         telemetry.addData("fieldCentric", fieldCentric);
         telemetry.addData("holdpose", holdpose);
@@ -80,16 +93,37 @@ public class BB_TeleOp extends OpMode {
 
         DrivePowers drivePowers;
 
-        if (fieldCentric){
-            drivePowers = ManualDrive.fieldCentric(px, py, pa, follower.pose().heading());
-        }else {
-            drivePowers = new DrivePowers(px, py, pa);
+
+        if(gamepad1.dpadLeftWasPressed()){
+            targetPose = follower.pose();
         }
 
-        if (holdpose){
-            ManualDrive.driveOrHold(follower, drivePowers);
-        }else {
-            follower.manual(drivePowers);
+        if (gamepad1.dpadRightWasPressed()){
+            Pose actualTarget = targetPose;
+            if (actualTarget != null) {
+                pathToTarget = Paths.line(follower.pose(), actualTarget)
+                        .linear(follower.pose().heading(),actualTarget.heading());
+                follower.follow(pathToTarget);
+            }
+        }
+
+        if(pathToTarget !=null && (!gamepad1.dpad_right || !follower.isBusy())){
+            pathToTarget = null;
+        }
+
+        if(pathToTarget == null ) {
+
+            if (fieldCentric) {
+                drivePowers = ManualDrive.fieldCentric(px, py, pa, follower.pose().heading());
+            } else {
+                drivePowers = new DrivePowers(px, py, pa);
+            }
+
+            if (holdpose) {
+                ManualDrive.driveOrHold(follower, drivePowers);
+            } else {
+                follower.manual(drivePowers);
+            }
         }
 
         follower.update();
@@ -121,7 +155,7 @@ public class BB_TeleOp extends OpMode {
         // HANDLE SHOOTER
 
         if (gamepad1.dpadUpWasPressed()){
-            shooterSpeed = highShooterSpeed;
+            shooterSpeed = highShooterSpeed + lowShooterSpeed - shooterSpeed;
         }
 
         if (gamepad1.bWasPressed()){
@@ -131,6 +165,7 @@ public class BB_TeleOp extends OpMode {
                 shooter.setVelocity(0);
             }
         }
+        
 
 
     }
