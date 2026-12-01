@@ -13,7 +13,6 @@ import com.pedropathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.pathutil.Spline;
 
-import static com.pedropathing.api.Paths.*;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 import com.pedropathing.ivy.pedro.PedroCommands;
@@ -38,7 +37,7 @@ public class Right_Auto extends LinearOpMode {
     Shooter shooter = new Shooter();
 
     private Command setIntake(Intake.IntakeState state){
-        return instant(() -> intake.setReadyState(state));
+        return instant(() -> intake.setState(state));
     }
 
     private Command setShooter(double speed){

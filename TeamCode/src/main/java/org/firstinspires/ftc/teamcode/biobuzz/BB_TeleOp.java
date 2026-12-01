@@ -27,10 +27,10 @@ public class BB_TeleOp extends OpMode {
     private Intake intake = new Intake();
 
     private Shooter shooter = new Shooter();
-    private double highShooterSpeed = 1400;//this is where to change the speed, was 2000
-    private double lowShooterSpeed = 1300;
+    private double highShooterSpeed = 1401;//this is where to change the speed, 1400
+    private double lowShooterSpeed = 1190;//500
 
-    private double shooterSpeed = highShooterSpeed;
+   private double shooterSpeed = highShooterSpeed;
 
     private Pose targetPose = null;
     private Path pathToTarget = null;
@@ -139,33 +139,46 @@ public class BB_TeleOp extends OpMode {
 
         switch (intake.getCurrentState()){
             case FORWARD:
-                if (lbWasPressed) intake.setReadyState(Intake.IntakeState.REVERSE);
-                else if (rbWasPressed) intake.setReadyState(Intake.IntakeState.STOPPED);
+                if (lbWasPressed) intake.setState(Intake.IntakeState.REVERSE);
+                else if (rbWasPressed) intake.setState(Intake.IntakeState.STOPPED);
                 break;
             case STOPPED:
-                if (lbWasPressed) intake.setReadyState(Intake.IntakeState.REVERSE);
-                else if (rbWasPressed) intake.setReadyState(Intake.IntakeState.FORWARD);
+                if (lbWasPressed) intake.setState(Intake.IntakeState.REVERSE);
+                else if (rbWasPressed) intake.setState(Intake.IntakeState.FORWARD);
                 break;
             case REVERSE:
-                if (lbWasPressed) intake.setReadyState(Intake.IntakeState.STOPPED);
-                else if (rbWasPressed) intake.setReadyState(Intake.IntakeState.FORWARD);
+                if (lbWasPressed) intake.setState(Intake.IntakeState.STOPPED);
+                else if (rbWasPressed) intake.setState(Intake.IntakeState.FORWARD);
         }
 
 
         // HANDLE SHOOTER
 
         if (gamepad1.dpadUpWasPressed()){
-            shooterSpeed = highShooterSpeed + lowShooterSpeed - shooterSpeed;
-        }
+          shooterSpeed = highShooterSpeed + lowShooterSpeed - shooterSpeed;
+
+          if (shooter.getPower() > 0.0001){
+              shooter.setVelocity(shooterSpeed);
+          }
+       }
+
+//        if (gamepad1.dpadUpWasPressed()){
+//            shooterSpeed = highShooterSpeed;
+//        }
+//        if (gamepad1.dpadDownWasPressed()){
+//            shooterSpeed = lowShooterSpeed;
+//        }
 
         if (gamepad1.bWasPressed()){
-            if (shooter.getPower() == 0.0){
-                shooter.setVelocity(highShooterSpeed);
+            if (shooter.getPower() < 0.0001){
+                shooter.setVelocity(shooterSpeed);
             }else{
                 shooter.setVelocity(0);
             }
         }
-        
+
+        telemetry.addData("shooter speed" , shooterSpeed);
+
 
 
     }

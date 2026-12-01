@@ -16,7 +16,6 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.pedro.pathutil.Spline;
 
 
 @Autonomous
@@ -39,7 +38,7 @@ public class Left_Auto extends LinearOpMode {
     Shooter shooter = new Shooter();
 
     private Command setIntake(Intake.IntakeState state){
-        return instant(() -> intake.setReadyState(state));
+        return instant(() -> intake.setState(state));
     }
 
     private Command setShooter(double speed){

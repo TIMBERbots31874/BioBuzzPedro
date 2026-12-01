@@ -21,16 +21,16 @@ public class RunIntake extends LinearOpMode {
 
             switch (intake.getCurrentState()){
                 case FORWARD:
-                    if (lbWasPressed) intake.setReadyState(Intake.IntakeState.REVERSE);
-                    else if (rbWasPressed) intake.setReadyState(Intake.IntakeState.STOPPED);
+                    if (lbWasPressed) intake.setState(Intake.IntakeState.REVERSE);
+                    else if (rbWasPressed) intake.setState(Intake.IntakeState.STOPPED);
                     break;
                 case STOPPED:
-                    if (lbWasPressed) intake.setReadyState(Intake.IntakeState.REVERSE);
-                    else if (rbWasPressed) intake.setReadyState(Intake.IntakeState.FORWARD);
+                    if (lbWasPressed) intake.setState(Intake.IntakeState.REVERSE);
+                    else if (rbWasPressed) intake.setState(Intake.IntakeState.FORWARD);
                     break;
                 case REVERSE:
-                    if (lbWasPressed) intake.setReadyState(Intake.IntakeState.STOPPED);
-                    else if (rbWasPressed) intake.setReadyState(Intake.IntakeState.FORWARD);
+                    if (lbWasPressed) intake.setState(Intake.IntakeState.STOPPED);
+                    else if (rbWasPressed) intake.setState(Intake.IntakeState.FORWARD);
             }
         }
     }

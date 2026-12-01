@@ -27,10 +27,10 @@ public class Intake {
         intake2.setDirection(DcMotorEx.Direction.REVERSE);
         intake2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        setReadyState(IntakeState.STOPPED);
+        setState(IntakeState.STOPPED);
     }
 
-    public void setReadyState(IntakeState newState) {
+    public void setState(IntakeState newState) {
         currentState = newState;
 
         switch (currentState) {
