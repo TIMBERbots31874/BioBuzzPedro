@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.vision;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -57,7 +58,7 @@ public class ClusterUtil {
         portal = builder.build();
 
         ElapsedTime et = new ElapsedTime();
-        while (et.seconds() < 1){
+        while (et.seconds() < 5){
             if (portal.getCameraState() == VisionPortal.CameraState.STREAMING){
                 return true;
             }
@@ -69,7 +70,7 @@ public class ClusterUtil {
         return portal.getCameraState() == VisionPortal.CameraState.STREAMING;
     }
 
-    public List<AprilTagClusterDetection> getClusters(){
+    public List<AprilTagClusterDetection> getNewClusters(){
         if (!streaming()) {
             return null;
         }
@@ -91,6 +92,19 @@ public class ClusterUtil {
         return result;
     }
 
+    public AprilTagClusterDetection getCluster(String name){
+        List<AprilTagClusterDetection> clusters = getNewClusters();
+        if (clusters == null || clusters.isEmpty()) return null;
+        for (AprilTagClusterDetection c: clusters){
+            if (c.metadata.name.equals(name)){
+                return c;
+            }
+        }
+        return null;
+    }
+
+
+
     public static OpenGLMatrix getRawMatrix(AprilTagDetection d){
         AprilTagPoseRaw p = d.rawPose;
 
@@ -107,6 +121,18 @@ public class ClusterUtil {
     public static OpenGLMatrix aprilTagToShooter(AprilTagDetection d){
         OpenGLMatrix tagToCamera = getRawMatrix(d);
         return CAMERA_TO_SHOOTER.multiplied(tagToCamera);
+    }
+
+    public static OpenGLMatrix aprilTagToField(OpenGLMatrix tagToCamera, Pose robotPose){
+        float cos = (float)Math.cos(robotPose.heading());
+        float sin = (float)Math.sin(robotPose.heading());
+        OpenGLMatrix robotToField = new OpenGLMatrix(new float[]{
+                cos, sin, 0, 0,
+                -sin, cos, 0, 0,
+                0, 0, 1, 0,
+                0, 0, 0, 1
+        });
+        return robotToField.multiplied(CAMERA_TO_ROBOT).multiplied(tagToCamera);
     }
 
     public void stopStreaming(){

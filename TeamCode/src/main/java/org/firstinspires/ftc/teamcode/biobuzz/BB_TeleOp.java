@@ -14,6 +14,27 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+/**
+ *   BIOBUZZ COMPETITIONS TELEOP
+ *
+ *   GAMEPAD1:
+ *   Left stick: Driving        Right Stick:
+ *   Left Trigger: Turning      Right Trigger: Turning
+ *   Left Bumper: Intake FWD    Right Bumper: Intake REV
+ *   A: Speed Mode      B: Shooter ON/Off       X: FieldCentric Toggle      Y: HoldPose Toggle
+ *   Dpad_Up: Shooter Speed Toggle  DPad_Down:
+ *   Dpad_Left: Set Autodrive Target Pose   Dpad_Right: Autodrive (Press and hold)
+ *
+ *   GAMEPAD2:
+ *   Left Stick:                Right Stick:
+ *   Left Trigger:              Right Trigger:
+ *   Left Bumper:               Right Bumper:
+ *   A:                  B:                     X:                          Y:
+ *   Dpad_Up:                       DPad_Down:
+ *   Dpad_Left:                     DPad_Right:
+ *
+ */
+
 @TeleOp
 public class BB_TeleOp extends OpMode {
 
