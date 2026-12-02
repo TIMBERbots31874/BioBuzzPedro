@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.biobuzz;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Intake {
@@ -9,6 +10,8 @@ public class Intake {
     //in = intake motor
     private DcMotorEx intake1;
     private DcMotorEx intake2;
+    private DcMotorEx intake3;
+    private boolean stage3On = false;
 
     public enum IntakeState{
         FORWARD, REVERSE, STOPPED
@@ -24,8 +27,12 @@ public class Intake {
         intake1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         intake2 = hwMap.get(DcMotorEx.class, "IN2");
-        intake2.setDirection(DcMotorEx.Direction.REVERSE);
+        intake2.setDirection(DcMotorEx.Direction.FORWARD);
         intake2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        intake3 = hwMap.get(DcMotorEx.class, "IN3");
+        intake3.setDirection(DcMotorEx.Direction.REVERSE);
+        intake3.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         setState(IntakeState.STOPPED);
     }
@@ -51,6 +58,18 @@ public class Intake {
 
     public IntakeState getCurrentState() {
         return currentState;
+    }
+    public boolean isStage3On(){
+        return stage3On;
+    }
+
+    public void setStage3(boolean value){
+        stage3On = value;
+        if (stage3On){
+            intake3.setPower(0.7);
+        } else {
+            intake3.setPower(0.0);
+        }
     }
 
 

@@ -15,6 +15,7 @@ public class TestShooter extends LinearOpMode {
 
     public void runOpMode() {
         sh.init(hardwareMap);
+        in.init(hardwareMap);
 
         waitForStart();
         in.setState(Intake.IntakeState.FORWARD);

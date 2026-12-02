@@ -40,7 +40,7 @@ public class TestAprilTagCluster extends LinearOpMode {
             }
 
             if (initialized){
-                List<AprilTagClusterDetection> newClusters = clusterUtil.getNewClusters();
+                List<AprilTagClusterDetection> newClusters = clusterUtil.getClusters();
                 if (newClusters != null && !newClusters.isEmpty()){
                     clusters = newClusters;
                     numDetections++;

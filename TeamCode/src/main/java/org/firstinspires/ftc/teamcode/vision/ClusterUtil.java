@@ -12,6 +12,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
+import org.firstinspires.ftc.vision.apriltag.AprilTagClusterMetadata;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagPoseRaw;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
@@ -29,8 +30,8 @@ public class ClusterUtil {
                     .translated(0, 0, 0);
 
     public static OpenGLMatrix CAMERA_TO_ROBOT =
-            OpenGLMatrix.rotation(AxesReference.INTRINSIC, AxesOrder.ZXY, AngleUnit.DEGREES, -90, -45, 0)
-                    .translated(0, 0, 0);
+            OpenGLMatrix.rotation(AxesReference.INTRINSIC, AxesOrder.ZXY, AngleUnit.DEGREES, -90, -55, 0)
+                    .translated(7, 0, 0);
 
     public static OpenGLMatrix CAMERA_TO_SHOOTER = ROBOT_TO_SHOOTER.multiplied(CAMERA_TO_ROBOT);
 
@@ -70,11 +71,11 @@ public class ClusterUtil {
         return portal.getCameraState() == VisionPortal.CameraState.STREAMING;
     }
 
-    public List<AprilTagClusterDetection> getNewClusters(){
+    public List<AprilTagClusterDetection> getClusters(){
         if (!streaming()) {
             return null;
         }
-        List<AprilTagDetection> tagDetections = processor.getFreshDetections();
+        List<AprilTagDetection> tagDetections = processor.getDetections();
         if (tagDetections == null || tagDetections.isEmpty()){
             return null;
         }
@@ -93,7 +94,7 @@ public class ClusterUtil {
     }
 
     public AprilTagClusterDetection getCluster(String name){
-        List<AprilTagClusterDetection> clusters = getNewClusters();
+        List<AprilTagClusterDetection> clusters = getClusters();
         if (clusters == null || clusters.isEmpty()) return null;
         for (AprilTagClusterDetection c: clusters){
             if (c.metadata.name.equals(name)){
@@ -133,6 +134,23 @@ public class ClusterUtil {
                 0, 0, 0, 1
         });
         return robotToField.multiplied(CAMERA_TO_ROBOT).multiplied(tagToCamera);
+    }
+
+    public boolean isHiveTilted(Pose robotPose){
+        List<AprilTagClusterDetection> detections = getClusters();
+
+        if (detections == null || detections.isEmpty()) return false;
+
+        for (AprilTagClusterDetection d: detections){
+            AprilTagClusterMetadata md = d.metadata;
+            if (!md.name.equals("RED SCORING") && !md.name.equals("BLUE AUDIENCE")) continue;
+            OpenGLMatrix raw = getRawMatrix(d);
+            OpenGLMatrix tagPose = aprilTagToField(raw, robotPose);
+
+            double angle = Math.atan2(tagPose.get(2,1), tagPose.get(0,1));
+            if (angle < -Math.toRadians(15)) return true;
+        }
+        return false;
     }
 
     public void stopStreaming(){

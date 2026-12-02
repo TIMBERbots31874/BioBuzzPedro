@@ -22,8 +22,10 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
  *   Left Trigger: Turning      Right Trigger: Turning
  *   Left Bumper: Intake FWD    Right Bumper: Intake REV
  *   A: Speed Mode      B: Shooter ON/Off       X: FieldCentric Toggle      Y: HoldPose Toggle
- *   Dpad_Up: Shooter Speed Toggle  DPad_Down:
+ *   Dpad_Up: Shooter Speed Toggle  DPad_Down: Resset Pose
  *   Dpad_Left: Set Autodrive Target Pose   Dpad_Right: Autodrive (Press and hold)
+ *
+ *   Back Buttun: Intake3rd stage
  *
  *   GAMEPAD2:
  *   Left Stick:                Right Stick:
@@ -170,6 +172,10 @@ public class BB_TeleOp extends OpMode {
             case REVERSE:
                 if (lbWasPressed) intake.setState(Intake.IntakeState.STOPPED);
                 else if (rbWasPressed) intake.setState(Intake.IntakeState.FORWARD);
+        }
+
+        if (gamepad1.backWasPressed()){
+            intake.setStage3(!intake.isStage3On());
         }
 
 
