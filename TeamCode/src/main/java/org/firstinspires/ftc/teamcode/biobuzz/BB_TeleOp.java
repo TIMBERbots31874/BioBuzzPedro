@@ -11,6 +11,7 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -50,10 +51,12 @@ public class BB_TeleOp extends OpMode {
     private Intake intake = new Intake();
 
     private Shooter shooter = new Shooter();
-    private double highShooterSpeed = 1401;//this is where to change the speed, 1400
-    private double lowShooterSpeed = 1190;//500
+    private double highShooterSpeed = 1360;//this is where to change the speed, 1395
+    private double lowShooterSpeed = 1220;//1140
 
    private double shooterSpeed = highShooterSpeed;
+
+   private Claw claw = new Claw();
 
     private Pose targetPose = null;
     private Path pathToTarget = null;
@@ -71,6 +74,8 @@ public class BB_TeleOp extends OpMode {
         intake.init(hardwareMap);
 
         shooter.init(hardwareMap);
+
+        claw.init(hardwareMap);
 
     }
 
@@ -206,6 +211,29 @@ public class BB_TeleOp extends OpMode {
 
         telemetry.addData("shooter speed" , shooterSpeed);
 
+        // HANDLE CLAW
+
+        if (gamepad2.xWasPressed()){
+            claw.setState(Claw.ClawState.CENTER);
+        }
+
+        if (gamepad2.aWasPressed()){
+            if (claw.getState() == Claw.ClawState.RIGHT){
+                claw.setState(Claw.ClawState.LEFT);
+            } else {
+                claw.setState(Claw.ClawState.RIGHT);
+            }
+        }
+
+        if (gamepad2.bWasPressed()){
+            if (claw.getClawUp()){
+                claw.setClawUp(false);
+            } else {
+                claw.setClawUp(true);
+            }
+        }
+        telemetry.addData("Claw", "%s  up? %b", claw.getState(), claw.getClawUp());
+        telemetry.update();
 
 
     }

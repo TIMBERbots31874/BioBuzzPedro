@@ -1,0 +1,76 @@
+package org.firstinspires.ftc.teamcode.biobuzz;
+
+import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
+import com.pedropathing.api.Paths;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.ivy.pedro.PedroCommands;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+
+
+@Autonomous
+public class Left_Auto_Park_Only extends LinearOpMode {
+
+    Follower follower;
+
+    private final PoseFactory p = PoseFactory.degrees();
+    private final Pose startPose = p.of(9,59, 0);
+    private final Pose parkPose = p.of(23, 12, 0);
+
+    private final Path parkLine = Paths.line(startPose, parkPose).constant(0);
+
+    Intake intake = new Intake();
+    Shooter shooter = new Shooter();
+
+    private Command setIntake(Intake.IntakeState state){
+        return instant(() -> intake.setState(state));
+    }
+
+    private Command setShooter(double speed){
+        return instant(() -> shooter.setVelocity(speed));
+    }
+
+    private Command drivePath(Path path){
+        return PedroCommands.follow(follower, path);
+    };
+
+    private Command mainCommand(){
+        return sequential(
+                drivePath(parkLine)
+        );
+    }
+
+    @Override
+    public void runOpMode() throws InterruptedException {
+        Scheduler.reset();
+
+        follower = Constants.create(hardwareMap);
+        follower.setPose(startPose);
+
+        shooter.init(hardwareMap);
+        intake.init(hardwareMap);
+
+        Scheduler.schedule(mainCommand());
+
+        waitForStart();
+
+        follower.setPose(startPose);
+        follower.update();
+
+        while (opModeIsActive()){
+            follower.update();
+            Scheduler.execute();
+        }
+
+    }
+}

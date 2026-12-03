@@ -1,38 +1,37 @@
 package org.firstinspires.ftc.teamcode.biobuzz;
 
-import static com.pedropathing.ivy.commands.Commands.instant;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.groups.Groups.sequential;
-
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.ivy.pedro.PedroCommands;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import com.pedropathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.pathutil.Spline;
+
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.*;
+import com.pedropathing.ivy.pedro.PedroCommands;
 
 
 @Autonomous
-public class Left_Auto extends LinearOpMode {
+public class Right_Auto_Alone extends LinearOpMode {
 
     Follower follower;
 
     private final PoseFactory p = PoseFactory.degrees();
-    private final Pose startPose = p.of(9,59, 0);
-    private final Pose shootPose = p.of(21, 59,0);
-//    private final Pose controlPose1 = p.of(23, 26, 0);
-    private final Pose parkPose = p.of(23, 12, 0);
+    private final Pose startPose = p.of(133,59, 180);
+    private final Pose shootPose = p.of(130, 59,180);
+    private final Pose controlPose1 = p.of(88, 26, 180);
+    private final Pose parkPose = p.of(47, 12, 180);
 
-    private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(0), Math.toRadians(-15));
-//    private final Path parkCurve = Spline.curve(Math.toRadians(-90), Math.toRadians(-180),
-//           shootPose, controlPose1, parkPose).linear(Math.toRadians(165), Math.toRadians(180));
-    private final Path parkLine = Paths.line(shootPose, parkPose).linear(-15,0);
+    private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(180), Math.toRadians(-175));
+    private final Path parkCurve = Spline.curve(Math.toRadians(-90), Math.toRadians(-180),
+           shootPose, controlPose1, parkPose).linear(Math.toRadians(-175), Math.toRadians(180));
 
     Intake intake = new Intake();
     Shooter shooter = new Shooter();
@@ -58,7 +57,7 @@ public class Left_Auto extends LinearOpMode {
                 waitMs(5000),
                 setShooter(0),
                 setIntake(Intake.IntakeState.STOPPED),
-                drivePath(parkLine)
+                drivePath(parkCurve)
         );
     }
 
