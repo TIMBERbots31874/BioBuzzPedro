@@ -35,6 +35,7 @@ public class TuneShooter extends OpMode {
 
     public void init(){
         shooter = hardwareMap.get(DcMotorEx.class, "Shooter");
+        shooter.setVelocityPIDFCoefficients(11.0, 0, 0 ,14.0);
         mConfig = shooter.getMotorType();
         telemetry.addData("Max RPM", mConfig.getMaxRPM());
         telemetry.addData("Ticks per Rev", mConfig.getTicksPerRev());
@@ -51,12 +52,12 @@ public class TuneShooter extends OpMode {
     public void start(){
         adj = new Adjuster(() -> gamepad1.dpadRightWasPressed(), () -> gamepad1.dpadLeftWasPressed(),
                 () -> gamepad1.dpadUpWasPressed(), () -> gamepad1.dpadDownWasPressed(),
-                new Pair<>("F", 13.0), new Pair<>("P", 0.00001));
+                new Pair<>("F", 14.0), new Pair<>("P", 11.0));
         shooter.setVelocityPIDFCoefficients(adj.getValue("P"), 0, 0, adj.getValue("F"));
     }
 
     public void loop(){
-        PIDFCoefficients currentPIDF = shooter.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
+        PIDFCoefficients currentPIDF = shooter.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER); 
         adj.update();
         telemetry.addData("Current", "P: %.5f  F: %.5f", currentPIDF.p, currentPIDF.f);
         telemetry.addData("Adjuster", adj);
@@ -75,7 +76,7 @@ public class TuneShooter extends OpMode {
 
         if (running){
             double v = shooter.getVelocity();
-            telemetry.addData("Velocity", v);
+            telemetry.addData("Velocity", "v: %.0f  ms: %.0f", v, et.milliseconds());
             vList.add(v);
             while (vList.size() > 10) {vList.remove(0);}
             if (vList.size() == 10){

@@ -26,14 +26,14 @@ public class Right_Auto_Far extends LinearOpMode {
 
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(133,59, 180);
-    private final Pose shootPose = p.of(130, 59,180);
+    private final Pose shootPose = p.of(131.9, 59,180);
     private final Pose controlPose1 = p.of(95, 61,180);
     private final Pose controlPose2 = p.of(47, 61, 180);
     private final Pose controlPose3 = p.of(24, 59, 180);
 
-    private final Pose parkPose = p.of(20, 12, 180);
+    private final Pose parkPose = p.of(23, 12, 180);
 
-    private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(180), Math.toRadians(-175));
+    private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(180), Math.toRadians(-175));//-175
     private final Path parkCurve1 = Spline.curve(Math.toRadians(180),Math.toRadians(180),controlPose1, controlPose2,
             controlPose3).constant(Math.toRadians(180));
     private final Path parkLine2 = Paths.line(controlPose3, parkPose).constant(Math.toRadians(180));
@@ -56,8 +56,8 @@ public class Right_Auto_Far extends LinearOpMode {
     private Command mainCommand(){
         return sequential(
                 drivePath(path1),
-                setShooter(1220),
-                waitMs(5000),
+                setShooter(1220), //1200
+                waitMs(4500),
                 setIntake(Intake.IntakeState.FORWARD),
                 waitMs(5000),
                 setShooter(0),

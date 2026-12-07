@@ -30,9 +30,9 @@ public class Right_Auto_Near extends LinearOpMode {
     private final Pose controlPose1 = p.of(88, 26, 180);
     private final Pose parkPose = p.of(47, 12, 180);
 
-    private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(180), Math.toRadians(175));
+    private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(180), Math.toRadians(162));
     private final Path parkCurve = Spline.curve(Math.toRadians(-90), Math.toRadians(-180),
-           shootPose, controlPose1, parkPose).linear(Math.toRadians(175), Math.toRadians(180));
+           shootPose, controlPose1, parkPose).linear(Math.toRadians(162), Math.toRadians(180));
 
     Intake intake = new Intake();
     Shooter shooter = new Shooter();
@@ -45,6 +45,11 @@ public class Right_Auto_Near extends LinearOpMode {
         return instant(() -> shooter.setVelocity(speed));
     }
 
+    private Command reportShooterSpeed(){return instant(() -> {
+        telemetry.addData("Shooter Speed", shooter.getVelocity());
+        telemetry.update();
+    });}
+
     private Command drivePath(Path path){
         return PedroCommands.follow(follower, path);
     };
@@ -52,8 +57,9 @@ public class Right_Auto_Near extends LinearOpMode {
     private Command mainCommand(){
         return sequential(
                 drivePath(path1),
-                setShooter(1630),
-                waitMs(1000),
+                setShooter(1300), // 1470
+                waitMs(5000),
+                reportShooterSpeed(),
                 setIntake(Intake.IntakeState.FORWARD),
                 waitMs(5000),
                 setShooter(0),
@@ -67,7 +73,6 @@ public class Right_Auto_Near extends LinearOpMode {
         Scheduler.reset();
 
         follower = Constants.create(hardwareMap);
-        follower.setPose(startPose);
 
         shooter.init(hardwareMap);
         intake.init(hardwareMap);

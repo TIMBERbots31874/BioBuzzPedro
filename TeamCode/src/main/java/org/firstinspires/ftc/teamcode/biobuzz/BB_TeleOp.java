@@ -21,9 +21,9 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
  *   GAMEPAD1:
  *   Left stick: Driving        Right Stick:
  *   Left Trigger: Turning      Right Trigger: Turning
- *   Left Bumper: Intake FWD    Right Bumper: Intake REV
- *   A: Speed Mode      B: Shooter ON/Off       X: FieldCentric Toggle      Y: HoldPose Toggle
- *   Dpad_Up: Shooter Speed Toggle  DPad_Down: Resset Pose
+ *   Left Bumper: Intake RVS    Right Bumper: Intake FWD
+ *   A: Speed Mode      B:        X: FieldCentric Toggle      Y: HoldPose Toggle
+ *   Dpad_Up:     DPad_Down: Resset Pose
  *   Dpad_Left: Set Autodrive Target Pose   Dpad_Right: Autodrive (Press and hold)
  *
  *   Back Buttun: Intake3rd stage
@@ -31,9 +31,9 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
  *   GAMEPAD2:
  *   Left Stick:                Right Stick:
  *   Left Trigger:              Right Trigger:
- *   Left Bumper:               Right Bumper:
- *   A:                  B:                     X:                          Y:
- *   Dpad_Up:                       DPad_Down:
+ *   Left Bumper: shooter speed toggle   Right Bumper: Shooter ON/Off
+ *   A:   swipe claw               B:  claw up                   X:  center claw        Y:  run all intakes
+ *   Dpad_Up: full intake in               DPad_Down: full intake out
  *   Dpad_Left:                     DPad_Right:
  *
  */
@@ -183,10 +183,31 @@ public class BB_TeleOp extends OpMode {
             intake.setStage3(!intake.isStage3On());
         }
 
+        if (gamepad2.yWasPressed()){
+            intake.setrun(!intake.run());
+        }
+
+        boolean dpadUpWasPressed = gamepad2.dpadUpWasPressed();
+        boolean dpadDownWasPressed = gamepad2.dpadDownWasPressed();
+
+        switch (intake.getCurrentState2()){
+            case FORWARD:
+                if (dpadDownWasPressed) intake.setState(Intake.IntakeState2.REVERSE);
+                else if (dpadUpWasPressed) intake.setState(Intake.IntakeState2.STOPPED);
+                break;
+            case STOPPED:
+                if (dpadDownWasPressed) intake.setState(Intake.IntakeState2.REVERSE);
+                else if (dpadUpWasPressed) intake.setState(Intake.IntakeState2.FORWARD);
+                break;
+            case REVERSE:
+                if (dpadDownWasPressed) intake.setState(Intake.IntakeState2.STOPPED);
+                else if (dpadUpWasPressed) intake.setState(Intake.IntakeState2.FORWARD);
+        }
+
 
         // HANDLE SHOOTER
 
-        if (gamepad1.dpadUpWasPressed()){
+        if (gamepad2.leftBumperWasPressed()){
           shooterSpeed = highShooterSpeed + lowShooterSpeed - shooterSpeed;
 
           if (shooter.getPower() > 0.0001){
@@ -201,7 +222,7 @@ public class BB_TeleOp extends OpMode {
 //            shooterSpeed = lowShooterSpeed;
 //        }
 
-        if (gamepad1.bWasPressed()){
+        if (gamepad2.rightBumperWasPressed()){
             if (shooter.getPower() < 0.0001){
                 shooter.setVelocity(shooterSpeed);
             }else{

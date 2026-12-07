@@ -30,4 +30,8 @@ public class Shooter {
         return shm.getPower();
     }
 
+    public double getVelocity(){
+        return shm.getVelocity();
+    };
+
 }
