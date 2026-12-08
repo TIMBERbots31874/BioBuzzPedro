@@ -8,6 +8,12 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 public class Shooter {
     public DcMotorEx shm;
+//    public enum ShooterState{
+//        RUNBIG, STOPPED, RUNSMALL
+//    }
+
+//    private ShooterState currentState = ShooterState.STOPPED;
+
 
     public PIDFCoefficients pidf = new PIDFCoefficients(11, 0,0, 14);
 
@@ -33,5 +39,20 @@ public class Shooter {
     public double getVelocity(){
         return shm.getVelocity();
     };
+
+//    public ShooterState getCurrentState(){
+//        return currentState;
+//    }
+//
+//    public void setSpeedMode(ShooterState newState){
+//        currentState = newState;
+//
+//        switch (currentState){
+//            case RUNBIG:
+//                shm.setPower(0.5);
+//
+//        }
+//    }
+
 
 }

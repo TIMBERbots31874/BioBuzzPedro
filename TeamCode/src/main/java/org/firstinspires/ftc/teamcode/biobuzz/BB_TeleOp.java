@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.biobuzz;
 
+import static org.firstinspires.ftc.teamcode.biobuzz.Intake.IntakeState.REVERSE;
 import static org.firstinspires.ftc.teamcode.biobuzz.Intake.IntakeState.STOPPED;
 
 import com.pedropathing.api.Paths;
@@ -12,8 +13,12 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.configuration.typecontainers.InstantiableUserConfigurationType;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+
+import java.util.Random;
+import java.util.RandomAccess;
 
 /**
  *   BIOBUZZ COMPETITIONS TELEOP
@@ -31,7 +36,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
  *   GAMEPAD2:
  *   Left Stick:                Right Stick:
  *   Left Trigger:              Right Trigger:
- *   Left Bumper: shooter speed toggle   Right Bumper: Shooter ON/Off
+ *   Left Bumper: shooter big balls   Right Bumper: Shooter small balls
  *   A:   swipe claw               B:  claw up                   X:  center claw        Y:  run all intakes
  *   Dpad_Up: full intake in               DPad_Down: full intake out
  *   Dpad_Left:                     DPad_Right:
@@ -52,7 +57,7 @@ public class BB_TeleOp extends OpMode {
 
     private Shooter shooter = new Shooter();
     private double highShooterSpeed = 1360;//this is where to change the speed, 1395
-    private double lowShooterSpeed = 1220;//1140
+    private double lowShooterSpeed = 1210;//1140
 
    private double shooterSpeed = highShooterSpeed;
 
@@ -82,6 +87,8 @@ public class BB_TeleOp extends OpMode {
     public void start(){
         follower.setPose(new Pose(0,0,0));
     }
+
+
 
 
 
@@ -160,6 +167,7 @@ public class BB_TeleOp extends OpMode {
         telemetry.addData("pose","x: %.1f  y: %.1f  h: %.1f",
                 pose.x(),pose.y(),Math.toDegrees(pose.heading()));
 
+
         // HANDLE INTAKE
 
         boolean lbWasPressed = gamepad1.leftBumperWasPressed();
@@ -207,12 +215,25 @@ public class BB_TeleOp extends OpMode {
 
         // HANDLE SHOOTER
 
+//        boolean leftBumperWasPressed = gamepad2.leftBumperWasPressed();
+//        boolean rightBumperWasPressed = gamepad2.rightBumperWasPressed();
+
+//        switch (shooter.getCurrentState()){
+//            case RUNBIG:
+//                if (rightBumperWasPressed) shooter.setSpeedMode(Shooter.ShooterState.RUNBIG);
+//                else if (leftBumperWasPressed)shooter.setSpeedMode(Shooter.ShooterState.STOPPED);
+//
+//
+//        }
+
         if (gamepad2.leftBumperWasPressed()){
           shooterSpeed = highShooterSpeed + lowShooterSpeed - shooterSpeed;
 
           if (shooter.getPower() > 0.0001){
               shooter.setVelocity(shooterSpeed);
           }
+
+
        }
 
 //        if (gamepad1.dpadUpWasPressed()){
@@ -223,6 +244,7 @@ public class BB_TeleOp extends OpMode {
 //        }
 
         if (gamepad2.rightBumperWasPressed()){
+
             if (shooter.getPower() < 0.0001){
                 shooter.setVelocity(shooterSpeed);
             }else{

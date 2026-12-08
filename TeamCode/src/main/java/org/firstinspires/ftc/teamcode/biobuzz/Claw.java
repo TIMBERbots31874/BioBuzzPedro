@@ -12,7 +12,7 @@ public class Claw {
 
     final double CLAW_SEC1_UP = 0.707;// find pose
     final double CLAW_SEC1_DOWN = 0.292;// find pose
-    final double CLAW_SEC2_LEFT = 1;
+    final double CLAW_SEC2_LEFT = 0.556;
     final double CLAW_SEC2_CENTER = 0.556;
     final double CLAW_SEC2_RIGHT = 0;
 
