@@ -27,7 +27,7 @@ public class Right_Auto_Alone extends LinearOpMode {
     private final Pose startPose = p.of(133,59, 180);
     private final Pose shootPose = p.of(130, 59,180);
     private final Pose controlPose1 = p.of(88, 26, 180);
-    private final Pose parkPose = p.of(47, 12, 180);
+    private final Pose parkPose = p.of(50, 12, 180);
 
     private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(180), Math.toRadians(-175));
     private final Path parkCurve = Spline.curve(Math.toRadians(-90), Math.toRadians(-180),
@@ -36,7 +36,7 @@ public class Right_Auto_Alone extends LinearOpMode {
     Intake intake = new Intake();
     Shooter shooter = new Shooter();
 
-    private Command setIntake(Intake.IntakeState state){
+    private Command setIntake(Intake.IntakeState2 state){
         return instant(() -> intake.setState(state));
     }
 
@@ -51,12 +51,12 @@ public class Right_Auto_Alone extends LinearOpMode {
     private Command mainCommand(){
         return sequential(
                 drivePath(path1),
-                setShooter(1630),
-                waitMs(1000),
-                setIntake(Intake.IntakeState.FORWARD),
+                setShooter(1220),
+                waitMs(5000),
+                setIntake(Intake.IntakeState2.FORWARD),
                 waitMs(5000),
                 setShooter(0),
-                setIntake(Intake.IntakeState.STOPPED),
+                setIntake(Intake.IntakeState2.STOPPED),
                 drivePath(parkCurve)
         );
     }

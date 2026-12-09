@@ -15,7 +15,7 @@ public class Shooter {
 //    private ShooterState currentState = ShooterState.STOPPED;
 
 
-    public PIDFCoefficients pidf = new PIDFCoefficients(11, 0,0, 14);
+    public PIDFCoefficients pidf = new PIDFCoefficients(30, 0,0, 14); // P was 11
 
     public void init(HardwareMap hwMap){
         shm = hwMap.get(DcMotorEx.class, "Shooter");

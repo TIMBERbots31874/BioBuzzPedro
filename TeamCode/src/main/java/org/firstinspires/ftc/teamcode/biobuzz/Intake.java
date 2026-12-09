@@ -43,6 +43,8 @@ public class Intake {
         setState(IntakeState.STOPPED);
     }
 
+
+
     public void setState(IntakeState newState) {
         currentState = newState;
 

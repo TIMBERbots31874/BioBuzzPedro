@@ -41,7 +41,7 @@ public class Right_Auto_Far extends LinearOpMode {
     Intake intake = new Intake();
     Shooter shooter = new Shooter();
 
-    private Command setIntake(Intake.IntakeState state){
+    private Command setIntake(Intake.IntakeState2 state){
         return instant(() -> intake.setState(state));
     }
 
@@ -58,10 +58,10 @@ public class Right_Auto_Far extends LinearOpMode {
                 drivePath(path1),
                 setShooter(1220), //1200
                 waitMs(4500),
-                setIntake(Intake.IntakeState.FORWARD),
+                setIntake(Intake.IntakeState2.FORWARD),
                 waitMs(5000),
                 setShooter(0),
-                setIntake(Intake.IntakeState.STOPPED),
+                setIntake(Intake.IntakeState2.STOPPED),
                 drivePath(parkCurve1),
                 drivePath(parkLine2)
         );
