@@ -32,11 +32,10 @@ public class Left_Auto_Camera extends LinearOpMode {
 //    private final Pose controlPose1 = p.of(23, 26, 0);
     private final Pose parkPose = p.of(23, 12, 0);
 
-    private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(0), Math.toRadians(-15));
+    private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(0), Math.toRadians(15));
 //    private final Path parkCurve = Spline.curve(Math.toRadians(-90), Math.toRadians(-180),
 //           shootPose, controlPose1, parkPose).linear(Math.toRadians(165), Math.toRadians(180));
-    private final Path parkLine = Paths.line(shootPose, parkPose).linear(-15,0);
-    private final Path parkLine2 = Paths.line(startPose, parkPose).constant(0);
+    private final Path parkLine = Paths.line(shootPose, parkPose).linear(Math.toRadians(15),0);
 
     Intake intake = new Intake();
     Shooter shooter = new Shooter();
@@ -46,9 +45,8 @@ public class Left_Auto_Camera extends LinearOpMode {
     ElapsedTime et = new ElapsedTime();
     boolean hiveTilted = false;
 
-    private boolean tilted = false;
 
-    private Command setIntake(Intake.IntakeState state){
+    private Command setIntake(Intake.IntakeState2 state){
         return instant(() -> intake.setState(state));
     }
 
@@ -64,11 +62,11 @@ public class Left_Auto_Camera extends LinearOpMode {
         return Command.build()
                 .setStart(()-> et.reset())
                 .setDone(()-> {
-                    if(et.seconds()> 15) return true;
-                    if (clusterUtil.isHiveTilted(follower.pose())){
-                        tilted = true;
-                        return true;
+                    if (!hiveTilted){
+                        hiveTilted = clusterUtil.isHiveTilted(follower.pose());
+                        if (hiveTilted) et.reset();
                     }
+                    if ((hiveTilted && et.seconds() > 3)  || (!hiveTilted && et.seconds() > 20)) return true;
                     return false;
                 });
 
@@ -76,19 +74,18 @@ public class Left_Auto_Camera extends LinearOpMode {
 
     private Command mainCommand() {
         return sequential(
+                setShooter(1220),
                 waitForTilt(),
                 conditional(() -> hiveTilted,
                         sequential(
                                 drivePath(path1),
-                                setShooter(1630),
-                                waitMs(1000),
-                                setIntake(Intake.IntakeState.FORWARD),
+                                setIntake(Intake.IntakeState2.FORWARD),
                                 waitMs(5000),
                                 setShooter(0),
-                                setIntake(Intake.IntakeState.STOPPED),
+                                setIntake(Intake.IntakeState2.STOPPED),
                                 drivePath(parkLine)
                         ),
-                        drivePath(parkLine2)
+                        drivePath(parkLine)
                 )
         );
     }
@@ -98,16 +95,14 @@ public class Left_Auto_Camera extends LinearOpMode {
         Scheduler.reset();
 
         follower = Constants.create(hardwareMap);
-        follower.setPose(startPose);
-
         shooter.init(hardwareMap);
         intake.init(hardwareMap);
+        clusterUtil.init(hardwareMap,true);
 
-        clusterUtil.init(hardwareMap, true);
-
-        Scheduler.schedule(mainCommand());
 
         waitForStart();
+
+        Scheduler.schedule(mainCommand());
 
         et.reset();
 

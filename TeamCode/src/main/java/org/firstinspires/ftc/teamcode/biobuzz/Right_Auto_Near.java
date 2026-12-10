@@ -28,7 +28,7 @@ public class Right_Auto_Near extends LinearOpMode {
     private final Pose startPose = p.of(133,36, 180);
     private final Pose shootPose = p.of(130, 36,180);
     private final Pose controlPose1 = p.of(88, 26, 180);
-    private final Pose parkPose = p.of(50, 12, 180);
+    private final Pose parkPose = p.of(50, 14, 180);
 
     private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(180), Math.toRadians(162));
     private final Path parkCurve = Spline.curve(Math.toRadians(-90), Math.toRadians(-180),

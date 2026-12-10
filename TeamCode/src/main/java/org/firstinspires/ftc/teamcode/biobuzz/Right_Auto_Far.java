@@ -31,7 +31,7 @@ public class Right_Auto_Far extends LinearOpMode {
     private final Pose controlPose2 = p.of(47, 61, 180);
     private final Pose controlPose3 = p.of(24, 59, 180);
 
-    private final Pose parkPose = p.of(23, 12, 180);
+    private final Pose parkPose = p.of(23, 14, 180);
 
     private final Path path1 = Paths.line(startPose, shootPose).linear(Math.toRadians(180), Math.toRadians(-175));//-175
     private final Path parkCurve1 = Spline.curve(Math.toRadians(180),Math.toRadians(180),controlPose1, controlPose2,

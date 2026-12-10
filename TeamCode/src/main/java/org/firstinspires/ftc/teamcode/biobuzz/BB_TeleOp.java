@@ -17,8 +17,6 @@ import com.qualcomm.robotcore.hardware.configuration.typecontainers.Instantiable
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-import java.util.Random;
-import java.util.RandomAccess;
 
 /**
  *   BIOBUZZ COMPETITIONS TELEOP
@@ -36,7 +34,7 @@ import java.util.RandomAccess;
  *   GAMEPAD2:
  *   Left Stick:                Right Stick:
  *   Left Trigger:              Right Trigger:
- *   Left Bumper: shooter big balls   Right Bumper: Shooter small balls
+ *   Left Bumper: shooter speed toggle   Right Bumper: Shooter on/off
  *   A:   swipe claw               B:  claw up                   X:  center claw        Y:  run all intakes
  *   Dpad_Up: full intake in               DPad_Down: full intake out
  *   Dpad_Left:                     DPad_Right:
@@ -59,7 +57,7 @@ public class BB_TeleOp extends OpMode {
     private double highShooterSpeed = 1360;//this is where to change the speed, 1395
     private double lowShooterSpeed = 1210;//1140
 
-   private double shooterSpeed = highShooterSpeed;
+   private double shooterSpeed = lowShooterSpeed;
 
    private Claw claw = new Claw();
 
@@ -189,10 +187,6 @@ public class BB_TeleOp extends OpMode {
 
         if (gamepad1.backWasPressed()){
             intake.setStage3(!intake.isStage3On());
-        }
-
-        if (gamepad2.yWasPressed()){
-            intake.setrun(!intake.run());
         }
 
         boolean dpadUpWasPressed = gamepad2.dpadUpWasPressed();
